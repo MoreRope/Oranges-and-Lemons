@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oranges and Lemons: where were the bells?</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2ViZTJjOCIvPjxwYXRoIGQ9Ik0xNiA0YTEuNzUgMS43NSAwIDAgMC0xLjc1IDEuNzV2LjkyQzEwLjkgNy40NyA4LjUgMTAuNDUgOC41IDE0djQuOGwtMi4wNiAzLjVhLjkuOSAwIDAgMCAuNzggMS4zNWgxNy41NmEuOS45IDAgMCAwIC43OC0xLjM1TDIzLjUgMTguOFYxNGMwLTMuNTUtMi40LTYuNTMtNS43NS03LjMzdi0uOTJBMS43NSAxLjc1IDAgMCAwIDE2IDR6IiBmaWxsPSIjMmMyYTM1Ii8+PGNpcmNsZSBjeD0iMTYiIGN5PSIyNi4zIiByPSIyLjI1IiBmaWxsPSIjMmMyYTM1Ii8+PC9zdmc+">
+<style>
+:root{--tz:1;--paper:#ebe2c8;--ink:#2c2a35;--soft:#6d6552;--g:#3f7d4e;--a:#cf9a1c;--r:#b8452f;--ui:"Avenir Next",Avenir,"Nunito Sans","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:14px/1.35 var(--ui)}
+#app{position:relative;height:100%;overflow:hidden;--il:372px}
+#app.clean{--il:14px}
+#app.clean aside,#app.clean #dock{display:none}
+#stage{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:none;background:radial-gradient(ellipse at 55% 42%,#f3ead1 0,#ebe2c8 58%,#d9c99d 100%);box-shadow:inset 0 0 90px rgba(90,65,20,.28)}
+#stage.d{cursor:grabbing}
+svg.map{width:100%;height:100%;display:block}
+aside,#dock{position:absolute;background:rgba(248,241,222,.96);border:1px solid #bfae83;border-radius:3px;box-shadow:0 2px 14px rgba(60,40,10,.2)}
+aside{left:14px;top:14px;bottom:14px;width:344px;overflow:auto;padding:14px 14px 10px}
+h1{margin:0;font:600 20px/1.15 var(--ui)}
+.sub,.hint,.note{margin:3px 0 0;color:var(--soft);font-size:12px}
+.note{margin-top:8px;font-size:11px}
+button,select{font:inherit;background:#f6eed6;border:1px solid #a89569;color:var(--ink);min-width:32px;padding:4px 10px;border-radius:2px;cursor:pointer}
+button:hover{background:#fffaf0}
+button.pri{background:var(--ink);border-color:var(--ink);color:#fbf5e3;min-width:66px}
+button.act{background:#2c2a35;color:#fbf5e3}
+button:focus-visible,select:focus-visible,.vn circle:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.vn{display:block;width:84%;height:auto;margin:4px auto 0}
+.vn circle{stroke:#2c2a35;stroke-width:1.4;fill-opacity:.5;cursor:pointer;transition:fill-opacity .15s}
+.vn circle.off{fill-opacity:.06;stroke-dasharray:7 6;stroke-opacity:.5}
+.vn text{font:600 28px var(--ui);fill:var(--ink);pointer-events:none;text-anchor:middle}
+.key{display:flex;gap:12px;font-size:11.5px;color:var(--soft);margin:8px 0 6px}
+.key b{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.nm{display:grid;grid-template-columns:90px 1fr;gap:0 8px;align-items:start;margin:0 0 3px;padding:3px 0 3px 8px;border-left:5px solid var(--s)}
+.nm b{font-weight:600;font-size:12.5px;line-height:1.6}
+.cs{display:flex;flex-wrap:wrap;gap:2px 10px;padding-top:1px}
+.sw{display:inline-block;width:13px;height:5px;border-radius:3px;margin-right:6px;vertical-align:2px;box-shadow:0 0 0 1px rgba(44,42,53,.55)}
+.c,.tg{display:inline-flex;align-items:center;gap:4px;font-size:12px;cursor:pointer;white-space:nowrap}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;margin:0;width:14px;height:14px;border:1.5px solid #6d6552;border-radius:2px;background:#fffaf0;position:relative;cursor:pointer;flex:none}
+input[type=checkbox]:checked{background:var(--ink);border-color:var(--ink)}
+input[type=checkbox]:checked::after{content:"";position:absolute;left:3.5px;top:.5px;width:3.5px;height:7px;border:solid #fffaf0;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+/* map */
+.rv{fill:none;stroke-linecap:round}
+.st{fill:none;stroke:#b9a57a;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.tx{font-family:Georgia,serif;font-style:italic;font-size:calc(var(--u)*var(--tz)*13.5px);fill:#7a6a47;paint-order:stroke;stroke:#ebe2c8;stroke-width:calc(var(--u)*var(--tz)*3.6px)}
+.rt{font-size:calc(var(--u)*var(--tz)*18px);fill:#4f6b74;stroke:none}
+svg:not(.z) .tx:not(.rt):not(.lm){display:none}
+.nl{fill:none;stroke:#6f5f40;vector-effect:non-scaling-stroke}
+/* routes */
+.rl{fill:none;stroke-linecap:round;stroke-linejoin:round}.hw{stroke:#fbf6e6}.cs{stroke:#2c2a35}.hd{fill:#fff;stroke:#111}
+/* stations */
+.m{cursor:pointer;transition:opacity .35s}.m.dim{opacity:.25}
+.m .ring,.m .c2{display:none}.m.on .ring{display:inline}.m.on .c1{display:none}
+.ring{fill:#fff;stroke:#111;stroke-width:2.8}
+.rp{fill:none;stroke:#111;stroke-width:1.4;opacity:0}
+.m.pop .in{animation:pop .55s ease-out}.m.pop .rp{animation:rp 1.2s ease-out}
+@keyframes pop{0%{transform:scale(.3)}55%{transform:scale(1.6)}100%{transform:scale(1)}}
+@keyframes rp{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(7)}}
+.lb{font-family:Georgia,serif;font-style:italic;font-size:calc(var(--tz)*15.5px);fill:var(--ink);paint-order:stroke;stroke:#efe6cb;stroke-width:calc(var(--tz)*3.6px);stroke-linejoin:round}
+.m.on .lb{font-family:var(--ui);font-style:normal;font-weight:600;font-size:calc(var(--tz)*16px);fill:#14235c}
+/* caption */
+#cap{position:absolute;top:16px;left:calc(var(--il) + 16px);right:16px;text-align:center;pointer-events:none;font:italic 28px/1.3 Georgia,serif;text-shadow:0 0 6px #f3ead1,0 0 6px #f3ead1,0 0 14px #f3ead1}
+#cap.multi{font-size:19px}
+#cap small{font:600 11px var(--ui);color:var(--soft);margin-right:10px;vertical-align:middle}
+#cap .q{border-bottom:5px solid var(--c);padding-bottom:1px}
+#cap .tl{color:#4c4638}
+#cap .rs{font:13px var(--ui);margin-top:9px;color:var(--soft)}
+#cap .hint{font:14px var(--ui)}
+/* dock */
+#dock{left:var(--il);right:14px;bottom:14px;padding:7px 12px 9px}
+#rows{overflow:auto}
+#rows svg{display:block}
+.rn{font:600 12.5px var(--ui);fill:var(--ink)}
+.dstep{display:inline-block;margin:0 .6em 0 0;white-space:nowrap}
+.draw #cap{font-size:23px;max-height:120px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+.draw #cap b{color:#6b3ccf}
+.tk{stroke:#cdbf9c;stroke-width:3;stroke-linecap:round}
+.sd{fill:#f7f0dc;stroke:#9c9072;stroke-width:1.6}.sd.on{fill:#fff;stroke:#111}
+.sl{font:11.5px var(--ui);fill:var(--soft);text-anchor:middle}.sl.on{fill:var(--ink)}.sl.cur{font-weight:700}
+.hit{fill:transparent;cursor:pointer}
+#tr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+#st{min-width:96px;font-weight:600;font-size:12.5px;margin:0 4px}
+.gap{flex:1}
+#mb,#mo{display:none}
+.fold{position:absolute;top:9px;right:10px;min-width:24px;padding:2px 7px;line-height:1.1;font-size:14px}
+#dk .fold{top:6px}
+#app.noA aside{display:none}
+#app.noA #mb{display:block;position:absolute;left:14px;top:14px;z-index:7;padding:7px 11px;font-size:15px;line-height:1}
+#app.noD #dock{display:none}
+#app.noD #dk{display:block;position:absolute;right:14px;bottom:14px;z-index:7}
+#dk{display:none}
+#dt{display:block;margin:2px auto 0;border:0;background:none;text-decoration:underline;color:var(--soft);font-size:12px;padding:2px 6px;min-width:0}
+#dt:hover{color:var(--ink)}
+#ov{display:none;position:absolute;inset:0;z-index:20;background:rgba(40,32,14,.5);overflow:auto;padding:22px}
+#ov.on{display:block}
+#ovc{position:relative;max-width:900px;margin:0 auto;background:#f7f0dc;border:1px solid #bfae83;border-radius:4px;padding:20px 24px 24px;box-shadow:0 6px 30px rgba(40,28,8,.4)}
+#ovc h2{margin:0 0 2px;font:600 18px var(--ui)}
+#ovx{position:absolute;top:12px;right:14px;min-width:26px;padding:3px 9px;font-size:15px;line-height:1}
+#ovs{display:block;width:100%;height:auto;margin:6px 0 4px}
+#ovs .vc{stroke:#2c2a35;stroke-width:1.2;fill-opacity:.17}
+#ovs .vt{font:600 13px var(--ui);fill:var(--ink)}
+#ovs .vs{font:11px var(--ui);fill:var(--soft)}
+#ovs .ch{font:600 11.5px var(--ui);fill:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:12px;margin-top:6px}
+th,td{text-align:left;padding:3px 8px 3px 0;border-bottom:1px solid #ddd0ac;vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:11px}
+td.n{font-weight:600;white-space:nowrap;border-left:5px solid var(--s);padding-left:7px}#app.clean #mb,#app.clean #dk{display:none}
+#bk2{display:none;position:absolute;right:14px;bottom:14px;z-index:8;opacity:0;transition:opacity .45s}
+#app.clean #bk2{display:block}
+#bk2.show,#bk2:hover,#bk2:focus-visible{opacity:1;transition:opacity .15s}
+#opt{display:contents}
+/* small screens: the church list becomes a drawer and the extra controls fold away */
+@media(max-width:760px),(max-height:520px){
+ #app{--il:14px}
+ #mb{display:block;position:absolute;left:10px;top:10px;z-index:7;padding:7px 10px;font-size:15px;line-height:1;background:rgba(248,241,222,.96);box-shadow:0 1px 6px rgba(60,40,10,.3)}
+ #app.noA aside{display:none}
+ aside .fold{display:none}
+ #app.clean #mb{opacity:.35}
+ aside{left:0;top:0;bottom:0;width:min(330px,86vw);border-radius:0;border-left:0;transform:translateX(-103%);transition:transform .25s ease;z-index:6}
+ #app.menu aside{transform:none}
+ #app.menu h1{padding-left:48px}
+ #cap{left:56px;right:10px;top:12px;font-size:17px}
+ .draw #cap{font-size:15px;max-height:78px}
+ #cap.multi{font-size:13px}
+ #cap small{font-size:10px;margin-right:6px}
+ #cap .rs{font-size:11px}
+ #cap .hint{font-size:12.5px}
+ #dock{left:8px;right:8px;bottom:8px;padding:5px 6px 6px}
+ #rows{max-height:min(30vh,170px)}
+ #tr{gap:4px;margin-top:4px}
+ #st{min-width:0;font-size:11px;margin:0 2px}
+ button,select{padding:4px 7px;font-size:12px;min-width:26px}
+ button.pri{min-width:52px}
+ #mo{display:inline-flex}
+ #opt{display:none}
+ #app.more #opt{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;width:100%;margin-top:5px}
+ .gap{display:none}
+}
+</style></head><body>
+<div id="app">
+<div id="stage"><svg class="map"></svg></div>
+<div id="cap"></div>
+<div id="ov"><div id="ovc"><button id="ovx" aria-label="Close">×</button>
+<h2>The churches in each version</h2><p class="sub">Where each name of the rhyme appears, and which churches it could mean</p>
+<svg id="ovs" viewBox="0 0 680 625" role="img"><title>Which versions of the rhyme name which churches</title></svg>
+<div id="ovt"></div></div></div>
+<button id="bk2" title="H or Escape">Show panels</button>
+<button id="mb" aria-label="Show the churches and versions">☰</button>
+<button id="dk" title="Show the controls">Controls</button>
+<aside><button class="fold" id="fa" title="Fold this panel away" aria-label="Fold the churches panel away">–</button><h1>Oranges and Lemons</h1><p class="sub">Candidate churches for the bells of London</p>
+<svg class="vn" id="vn" viewBox="10 40 665 560" role="group" aria-label="Versions of the rhyme"></svg>
+<p class="hint">Click a region to switch a version on or off.</p>
+<button id="dt">Detail</button>
+<div class="key"><span><b style="background:var(--g)"></b>1 location</span><span><b style="background:var(--a)"></b>2</span><span><b style="background:var(--r)"></b>3</span></div>
+<div id="ns"></div>
+<p class="note">Each route takes a line colour, ranked north to south. Click a station to pick out the routes through it. Positions are approximate.</p>
+</aside>
+<div id="dock"><button class="fold" id="fd" title="Fold this panel away" aria-label="Fold the controls away">–</button><div id="rows"></div>
+<div id="tr"><button id="rs" title="R">Reset</button><button id="bk" title="Left arrow">Back</button><button id="pl" class="pri" title="Space">Play</button><button id="nx" title="Right arrow">Next</button><span id="st"></span><button id="mo" title="The rest of the controls">More</button>
+<span id="opt"><label class="tg" title="Follow each branch in turn, then pull out"><input type="checkbox" id="fo" checked>Follow branches</label>
+<label class="tg"><input type="checkbox" id="be" checked>Bells</label>
+<label class="tg"><input type="checkbox" id="tu" checked>Tune</label>
+<label class="tg" title="45-degree routes in the manner of the Tube map"><input type="checkbox" id="oc" checked>Tube style</label>
+<button id="rt" title="Cycle through every complete route, shortest first">Routes</button>
+<span class="gap"></span>
+<select id="sd" aria-label="Speed"><option value=".5">Half speed</option><option value="1" selected>Normal speed</option><option value="2">Double speed</option><option value="4">Four times</option></select>
+<button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button><button id="ft">Fit</button><button id="dw" title="Draw your own route (D)">Free</button><button id="hd" title="H">Hide panels</button></span></div></div>
+</div>
+<script>
+const NS='http://www.w3.org/2000/svg',$=s=>document.querySelector(s);
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const WW=7430,WH=4392,P=(o,a)=>[(o+.135)*69400,(51.533-a)*111200];
+const sm=pts=>{const q=pts.map(p=>P(...p));let d='M'+q[0];for(let i=0;i<q.length-1;i++){const a=q[i-1]||q[i],b=q[i],c=q[i+1],e=q[i+2]||c;d+='C'+[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6,c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6,c[0],c[1]].map(Math.round)}return d};
+// id:[full name, map label, lat, lon]
+const C={
+danes:["St Clement Danes","Clement Danes",51.5131,-.1139],eastcheap:["St Clement Eastcheap","Clement Eastcheap",51.5113,-.0869],
+fields:["St Martin-in-the-Fields","Martin-in-the-Fields",51.5089,-.1265],ludgate:["St Martin Ludgate","Martin Ludgate",51.5140,-.1019],orgar:["St Martin Orgar (tower)","Martin Orgar",51.5108,-0.0875],
+ccc:["Old Bailey (the court)","Old Bailey",51.5156,-.1021],sepulchre:["St Sepulchre-without-Newgate","St Sepulchre",51.5167,-.1024],
+leonard:["St Leonard’s, Shoreditch","St Leonard’s",51.5268,-0.0772],dunstan:["St Dunstan’s, Stepney","St Dunstan’s",51.5169,-0.0417],bow:["St Mary-le-Bow","St Mary-le-Bow",51.5139,-.0936],
+lothbury:["St Margaret Lothbury","Margaret Lothbury",51.5147,-.0889],cripplegate:["St Giles Cripplegate","Giles Cripplegate",51.5200,-.0932],cornhill:["St Peter upon Cornhill","Peter Cornhill",51.5133,-.0846],
+tower:["St John’s Chapel, Tower of London","Tower chapel",51.5075,-0.0764],clerkenwell:["St John Clerkenwell","John Clerkenwell",51.5223,-.1040],anneagnes:["St Anne and St Agnes","Anne and Agnes",51.5164,-.0964],
+bishopsgate:["St Helen’s Bishopsgate","Helen Bishopsgate",51.5148,-0.0818],matfelon:["St Mary Matfelon (site)","Mary Matfelon",51.5163,-.0686],foundry:["Whitechapel Bell Foundry","Bell Foundry",51.5169,-0.0672],
+botolph:["St Botolph’s Aldgate","Botolph Aldgate",51.5139,-0.0761],katharine:["St Katharine Cree","Katharine Cree",51.5134,-0.0791],bride:["St Bride’s","St Bride’s",51.5139,-.1058],andrew:["St Andrew Holborn","Andrew Holborn",51.5173,-.1067],paul:["St Paul’s Cathedral","St Paul’s",51.5136,-.0981],ktower:["St Katharine by the Tower (site)","Katharine by the Tower",51.5073,-.0707]};
+const C2=C;const CH='Danes|Eastcheap|Fields|Ludgate|Orgar|Court|Sepulchre|St Leonard’s|St Dunstan’s|St Mary-le-Bow|Lothbury|Cripplegate|Cornhill|Tower|Clerkenwell|St Anne & St Agnes|Bishopsgate|Matfelon|Foundry|St Botolph’s|Katharine Cree|St Bride’s|St Andrew’s|Cathedral|By the Tower'.split('|'),CHIP={};Object.keys(C).forEach((k,i)=>CHIP[k]=CH[i]);
+// rhyme name: [display, candidate ids, strip label, arrival bell pitch Hz (A major, to sit with the tune)]
+const N={clement:["St Clement’s",["danes","eastcheap"],"Clement’s",659.25],martin:["St Martin’s",["fields","ludgate","orgar"],"Martin’s",554.37],bailey:["Old Bailey",["ccc","sepulchre"],"Old Bailey",493.88],
+shoreditch:["Shoreditch",["leonard"],"Shoreditch",440],stepney:["Stepney",["dunstan"],"Stepney",329.63],bow:["Bow",["bow"],"Bow",220],
+margaret:["St Margaret’s",["lothbury"],"Margaret’s",739.99],giles:["St Giles’",["cripplegate"],"Giles’",880],peter:["St Peter’s",["cornhill"],"Peter’s",659.25],
+john:["St John’s",["tower","clerkenwell"],"John’s",246.94],anne:["St Anne’s",["anneagnes"],"Anne’s",880],helen:["St Helen’s",["bishopsgate"],"Helen’s",369.99],
+whitechapel:["Whitechapel",["matfelon","foundry"],"Whitechapel",554.37],aldgate:["Aldgate",["botolph"],"Aldgate",220],catherine:["St Catherine’s",["katharine","ktower"],"Catherine’s",739.99],
+fleetditch:["Fleetditch",["bride","andrew","ludgate"],"Fleetditch",329.63],paul:["St Paul’s",["paul"],"Paul’s",164.81]};
+// versions: name:quote:attribution per line
+const VS=[["well","Well-known version","Common","clement:Oranges and lemons:say the bells of St Clement’s|martin:You owe me five farthings:say the bells of St Martin’s|bailey:When will you pay me?:say the bells at Old Bailey|shoreditch:When I grow rich:say the bells at Shoreditch|stepney:When will that be?:say the bells of Stepney|bow:I do not know:says the great bell at Bow"],
+["plaque","St Clement Danes plaque","Plaque","clement:Oranges and lemons:say the bells of St Clement’s|margaret:Bull’s eyes and targets:say the bells of St Margaret’s|john:Pokers and tongs:say the bells of St John’s|peter:Pancakes and fritters:say the bells of St Peter’s|whitechapel:Two sticks and an apple:say the bells of Whitechapel|aldgate:Old Father Baldpate:say the slow bells of Aldgate|catherine:Maids in white aprons:say the bells of St Catherine’s|giles:Brickbats and tiles:say the bells of St Giles|anne:Kettles and pans:say the bells of St Anne’s|martin:You owe me five farthings:say the bells of St Martin’s|bailey:When will you pay me?:say the bells of Old Bailey|shoreditch:When I grow rich:say the bells of Shoreditch|stepney:Pray when will that be?:say the bells of Stepney|bow:I’m sure I don’t know:says the great bell of Bow"],
+["long","Longer version","Longer","margaret:Bull’s eyes and targets:say the bells of St Margaret’s|giles:Brickbats and tiles:say the bells of St Giles’|martin:Halfpence and farthings:say the bells of St Martin’s|clement:Oranges and lemons:say the bells of St Clement’s|peter:Pancakes and fritters:say the bells of St Peter’s|whitechapel:Two sticks and an apple:say the bells at Whitechapel|john:Pokers and tongs:say the bells at St John’s|anne:Kettles and pans:say the bells at St Ann’s|aldgate:Old Father Baldpate:say the slow bells at Aldgate|catherine:Maids in white aprons:say the bells of St Catherine’s|helen:You owe me ten shillings:say the bells of St Helen’s|bailey:When will you pay me?:say the bells at Old Bailey|shoreditch:When I grow rich:say the bells at Shoreditch|stepney:Pray when will that be?:say the bells of Stepney|bow:I’m sure I don’t know:says the great bell at Bow"],
+["tommy","Tommy Thumb, c. 1744","1744","whitechapel:Two Sticks and Apple:ring ye Bells at Whitechapple|aldgate:Old Father Bald Pate:ring ye Bells Aldgate|catherine:Maids in White Aprons:ring ye Bells a St Catherines|clement:Oranges and Lemons:ring ye Bells at St Clements|bailey:When will you pay me:ring ye Bells at ye Old Bailey|fleetditch:When I am Rich:ring ye Bells at Fleetditch|stepney:When will that be:ring ye Bells at Stepney|paul:When I am Old:ring ye Bells at Pauls"]
+].map(v=>{const q=v[3].split('|').map(s=>s.split(':'));return{id:v[0],t:v[1],sh:v[2],q,l:q.map(x=>x[0])}});
+const SC=['','#3f7d4e','#cf9a1c','#b8452f'],O={};for(const k in N)N[k][1].forEach(i=>(O[i]=O[i]||[]).push(k));
+const RIV=[[-.1250,51.4700],[-.1238,51.4900],[-.1225,51.4985],[-.1218,51.5008],[-.1197,51.5064],[-.1167,51.5085],[-.1100,51.5098],[-.1043,51.5103],[-.0942,51.5085],[-.0877,51.5078],[-.0754,51.5055],[-.0700,51.5042],[-.0600,51.5033],[-.0500,51.5040],[-.0420,51.5072],[-.0360,51.5085],[-.0300,51.5060],[-.0240,51.5010]];
+const WALL=[[-.1050,51.5110],[-.1045,51.5138],[-.1020,51.5158],[-.0975,51.5178],[-.0945,51.5200],[-.0890,51.5192],[-.0810,51.5170],[-.0768,51.5145],[-.0768,51.5090]];
+const FLEET=[[-.1050,51.5105],[-.1052,51.5150],[-.1042,51.5200],[-.1060,51.5250],[-.1085,51.5340]];
+const ST=[["Strand and Fleet Street",[[-.1275,51.5074],[-.1235,51.5096],[-.1180,51.5112],[-.1115,51.5131],[-.1058,51.5141],[-.1030,51.5138]],2],["Cheapside",[[-.1000,51.5137],[-.0937,51.5139],[-.0890,51.5135]],2],
+["Cornhill",[[-.0890,51.5135],[-.0846,51.5130],[-.0800,51.5133],[-.0768,51.5140]],2],["Whitechapel Road",[[-.0768,51.5140],[-.0700,51.5152],[-.0650,51.5172],[-.0600,51.5196],[-.0540,51.5212],[-.0260,51.5262]],2],
+["Commercial Road",[[-.0700,51.5141],[-.0640,51.5134],[-.0560,51.5142],[-.0470,51.5148],[-.0260,51.5172]],1.6],["Holborn",[[-.1360,51.5150],[-.1260,51.5160],[-.1200,51.5170],[-.1130,51.5175],[-.1068,51.5172],[-.1030,51.5168],[-.0975,51.5162]],2],
+["Bishopsgate",[[-.0835,51.5133],[-.0810,51.5150],[-.0797,51.5195],[-.0786,51.5240],[-.0770,51.5340]],1.6],["Cannon Street and Eastcheap",[[-.0980,51.5125],[-.0890,51.5115],[-.0780,51.5105]],1.6],
+["Moorgate",[[-.0889,51.5137],[-.0887,51.5190],[-.0875,51.5340]],1.2],["Aldersgate Street",[[-.0975,51.5155],[-.0975,51.5200],[-.0995,51.5340]],1.2],["Whitehall",[[-.1360,51.5040],[-.1275,51.5074]],2]];
+// ---------- map ----------
+const svg=$('svg.map'),stage=$('#stage'),app=$('#app'),dock=$('#dock'),capEl=$('#cap'),w=el('g',{},svg);
+el('rect',{width:WW,height:WH},el('clipPath',{id:'cp'},w));
+const geo=el('g',{'clip-path':'url(#cp)'},w);
+const SLB=[],LMB=[];
+const tp=(id,txt,off,cls)=>{const t=el('text',{class:cls||'tx'},geo),p=el('textPath',{href:'#'+id,startOffset:off},t);p.textContent=txt;
+ (cls||'tx')=='tx'&&SLB.push({t,p,pid:id,off:parseFloat(off)});return t};
+const lm=(o,a,t,an)=>{const [x,y]=P(o,a),e=el('text',{class:'tx lm',x,y,'text-anchor':an},geo);e.textContent=t;LMB.push({x,y,n:t.length,an})};
+el('path',{id:'rv',d:sm(RIV),class:'rv',stroke:'#8fa7ae','stroke-width':215},geo);el('path',{d:sm(RIV),class:'rv',stroke:'#b9cdd1','stroke-width':170},geo);
+el('path',{id:'fl',d:sm(FLEET),class:'rv',stroke:'#9db8c0','stroke-width':1.6,'stroke-dasharray':'2 4','vector-effect':'non-scaling-stroke'},geo);
+ST.forEach((s,i)=>{el('path',{id:'s'+i,d:sm(s[1]),class:'st','stroke-width':s[2]},geo);s[0]&&tp('s'+i,s[0],'50%')});
+el('path',{id:'wl',d:'M'+WALL.map(p=>P(...p).map(Math.round)).join('L'),fill:'none',stroke:'#8b7550','stroke-width':1.6,'stroke-dasharray':'7 5','vector-effect':'non-scaling-stroke'},geo);
+const bd='M'+[P(-.0872,51.5090),P(-.0882,51.5066)].map(q=>q.join(',')).join('L');
+el('path',{d:bd,fill:'none',stroke:'#6f5f40','stroke-width':46},geo);el('path',{d:bd,fill:'none',stroke:'#d9c79b','stroke-width':34},geo);el('path',{d:bd,fill:'none',stroke:'#6f5f40','stroke-width':34,'stroke-dasharray':'3 13'},geo);
+const [tx,ty]=P(-.0762,51.5078),tl={stroke:'#6f5f40','stroke-width':1.8,'vector-effect':'non-scaling-stroke'};
+el('rect',{x:tx-140,y:ty-110,width:280,height:220,fill:'#e2d3a9',...tl},geo);
+[[-140,-110],[140,-110],[-140,110],[140,110]].forEach(([a,b])=>el('circle',{cx:tx+a,cy:ty+b,r:20,fill:'#d4c394',...tl},geo));
+el('rect',{x:tx-28,y:ty-28,width:56,height:56,fill:'#c9b784',...tl},geo);
+lm(-.0762,51.5056,'Tower of London','middle');lm(-.0866,51.5053,'London Bridge','start');
+tp('rv','River Thames','66%','tx rt');tp('fl','Fleet Ditch','50%','tx rt');tp('wl','The City wall','46%');
+el('rect',{class:'nl',width:WW,height:WH,'stroke-width':2.4},w);el('rect',{class:'nl',x:-45,y:-45,width:WW+90,height:WH+90,'stroke-width':1},w);
+const eg=el('g',{},w),egc=el('g',{},eg),egl=el('g',{},eg),egh=el('g',{},eg),mk=el('g',{},w),M={};
+for(const id in C){const g=el('g',{class:'m','data-id':id},mk),gi=el('g',{class:'in'},g),s=SC[Math.max(...O[id].map(n=>N[n][1].length))],f={fill:s,stroke:'#2c2a35','stroke-width':1.5},sq=id=='ccc'||id=='foundry';
+ el('circle',{class:'rp',r:8},gi);const cg=el('g',{},gi),rg=el('rect',{class:'ring',x:-8,y:-8,width:16,height:16,rx:8},cg);
+ sq?el('rect',{class:'c1',x:-5.5,y:-5.5,width:11,height:11,transform:'rotate(45)',...f},gi):el('circle',{class:'c1',r:6,...f},gi);
+ sq?el('rect',{class:'c2',x:-3,y:-3,width:6,height:6,transform:'rotate(45)',fill:s},gi):el('circle',{class:'c2',r:3.7,fill:s},gi);
+ const t=el('text',{class:'lb'},g);t.textContent=C[id][1];M[id]={g,t,cg,rg,p:P(C[id][3],C[id][2])}}
+// ---------- state ----------
+// one colour per complete route, from the 19 Tube, Elizabeth and Overground line colours,
+// ordered north to south so the shape of a route decides its colour
+const PAL=['#9B0056','#823A62','#F3A9BB','#FFD300','#FAA61A','#B36305','#E32017','#ED8B00','#1a1a1a','#003688','#6950A1','#0077AD','#0098D4','#00A4A7','#95CDBA','#A0A5A9','#5D6061','#5BBD72','#00782A'];
+let COL=[],HOL=new Set(),RAD=new Map();
+// routes are ranked by how far north they run and spread across the palette, so the colour
+// is stable as you step through and neighbouring routes sit in neighbouring hues
+function recolour(){COL=[];const rs=[];let base=0;
+ for(const m of model()){const mult=[];let n=1;for(let j=m.lim-1;j>=0;j--){mult[j]=n;n*=m.c[j].length}
+  if(m.lim){let ps=[{p:[],i:0}];for(let j=0;j<m.lim;j++)ps=ps.flatMap(x=>m.c[j].map((c,k)=>({p:[...x.p,c],i:x.i+k*mult[j]})));
+   ps.forEach(x=>rs.push({i:base+x.i,y:x.p.reduce((a,id)=>a+M[id].p[1],0)/x.p.length}))}
+  base+=n}
+ rs.sort((a,b)=>a.y-b.y);
+ rs.forEach((r,k)=>COL[r.i]=PAL[rs.length<2?6:Math.round(k*(PAL.length-1)/(rs.length-1))]);
+ HOL=new Set();const seen={};rs.forEach(r=>{const c=COL[r.i];seen[c]=(seen[c]||0)+1;if(seen[c]%2===0)HOL.add(r.i)})}
+let on=new Set(['well']),off=new Set(),cam={x:3400,y:1900,k:.2},raf,step=0,curN=0,busy=false,playing=false,speed=1,follow=true,bells=true,tune=true,chrome=true,oct=true,focus=null,fid=null,fn=new Set(),rt=null,tk=0,AV=null,SS=[],LN=[],BD=new Map(),CAP=new Map(),DM=false,DR=[];
+// Draw mode: your own route, in the order you pick the churches. It is a
+// single strand, so the octolinear routing, interchange dots, casings and
+// draw-on animation are the same ones the stepped routes use.
+const DCOL='#6b3ccf';
+const drawSS=()=>DR.length>1?[{v:null,o:0,path:[...DR],k:0,idx:0,col:DCOL,full:true}]:[];
+// versions are offset so that St Clement's falls on the same step in all of them
+function model(){const ms=VS.filter(v=>on.has(v.id)).map(v=>{const c=v.l.map(n=>N[n][1].filter(i=>!off.has(n+'|'+i))),e=c.findIndex(x=>!x.length);return{v,c,lim:e<0?c.length:e,ci:v.l.indexOf('clement')}}),mx=Math.max(0,...ms.map(m=>m.ci));ms.forEach(m=>m.o=mx-m.ci);return ms}
+const maxStep=()=>Math.max(0,...model().map(m=>m.o+m.v.l.length));
+const act=()=>{const s=new Set();model().forEach(m=>m.v.l.forEach(n=>s.add(n)));return s};
+const vis=()=>{const s=new Set();model().forEach(m=>m.c.forEach(cs=>cs.forEach(i=>s.add(i))));return[...s]};
+const lit=()=>Object.keys(M).filter(i=>M[i].g.classList.contains('on'));
+const LW=n=>Math.min(5,30/n);
+const D=(a,b)=>Math.hypot(M[a].p[0]-M[b].p[0],M[a].p[1]-M[b].p[1]);
+const pts=(a,b)=>{const [ax,ay]=M[a].p,[bx,by]=M[b].p,dx=bx-ax,dy=by-ay,X=Math.abs(dx),Y=Math.abs(dy);
+ // Strictly horizontal, vertical and 45 only. A leg already on one of those
+ // axes is a single line; everything else turns, runs at 45, and turns back,
+ // so the offset is taken up between the stations and never at one.
+ if(!oct||X<1||Y<1||Math.abs(X-Y)<1)return[[ax,ay],[bx,by]];
+ if(X>Y){const s=Math.sign(dx),h=(X-Y)/2;return[[ax,ay],[ax+s*h,ay],[bx-s*h,by],[bx,by]]}
+ const t=Math.sign(dy),v=(Y-X)/2;return[[ax,ay],[ax,ay+t*v],[bx,by-t*v],[bx,by]]};
+const cpts=(a,b)=>a>b?pts(b,a):pts(a,b);
+const plen=p=>{let s=0;for(let i=1;i<p.length;i++)s+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return s};
+const SEG=(a,b)=>plen(pts(a,b));
+const at=(p,g)=>{let d=g*plen(p);for(let i=1;i<p.length;i++){const l=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);
+ if(d<=l||i==p.length-1){const t=l?Math.max(0,Math.min(1,d/l)):0;return[p[i-1][0]+(p[i][0]-p[i-1][0])*t,p[i-1][1]+(p[i][1]-p[i-1][1])*t]}d-=l}return p[0]};
+// the shape with its first leg shifted sideways by o1 and its last by o2: routes sharing a stretch
+// run parallel, and routes arriving on the same bearing dock at different points on the station
+function opoly(p,o1,o2){const S=[];
+ for(let i=1;i<p.length;i++){const [x1,y1]=p[i-1],[x2,y2]=p[i],dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l;
+  S.push({x:x1,y:y1,ex:x2,ey:y2,ux,uy,nx:-uy,ny:ux})}
+ const n=S.length;
+ if(!n)return p.map(q=>[...q]);
+ // the sideways shift runs from o1 at the first segment to o2 at the last
+ const L=S.map((g,i)=>{const o=n>1?o1+(o2-o1)*i/(n-1):o1;
+  return{a:[g.x+g.nx*o,g.y+g.ny*o],b:[g.ex+g.nx*o,g.ey+g.ny*o],ux:g.ux,uy:g.uy}});
+ const out=[L[0].a];
+ for(let i=1;i<n;i++){const A=L[i-1],B=L[i],det=B.ux*A.uy-A.ux*B.uy;
+  if(Math.abs(det)<1e-9){out.push(A.b);continue}
+  const t=(B.ux*(B.a[1]-A.a[1])-B.uy*(B.a[0]-A.a[0]))/det;
+  out.push([A.a[0]+A.ux*t,A.a[1]+A.uy*t])}
+ out.push(L[n-1].b);return out}
+function dstr(q,r){if(q.length<3)return `M${q[0][0]} ${q[0][1]}L${q[1][0]} ${q[1][1]}`;
+ let d=`M${q[0][0]} ${q[0][1]}`;
+ for(let i=1;i<q.length-1;i++){const a=q[i-1],c=q[i],b=q[i+1],
+  l1=Math.hypot(c[0]-a[0],c[1]-a[1])||1,l2=Math.hypot(b[0]-c[0],b[1]-c[1])||1,
+  rr=Math.min(r,l1*.5,l2*.5);
+  d+=`L${c[0]+(a[0]-c[0])/l1*rr} ${c[1]+(a[1]-c[1])/l1*rr}Q${c[0]} ${c[1]} ${c[0]+(b[0]-c[0])/l2*rr} ${c[1]+(b[1]-c[1])/l2*rr}`}
+ const e=q[q.length-1];return d+`L${e[0]} ${e[1]}`}
+// spread the routes that reach a station on the same bearing, and size its interchange capsule
+function docks(){const st=new Map();CAP=new Map();RAD=new Map();
+ for(const bd of LN){bd.oa=bd.ob=0;const p=pts(bd.a,bd.b),L=p.length-1,n=bd.lanes.length;bd.W=n*LW(n)+3.4;RAD.set(bd.a,Math.max(RAD.get(bd.a)||0,bd.W/2));RAD.set(bd.b,Math.max(RAD.get(bd.b)||0,bd.W/2));
+  const d=(i,j)=>{const x=p[j][0]-p[i][0],y=p[j][1]-p[i][1],l=Math.hypot(x,y)||1;return[x/l,y/l]},e0=d(0,1),eL=d(L,L-1);
+  for(const e of [{bd,k:'oa',s:bd.a,u:e0,q:M[bd.b].p,g:1},{bd,k:'ob',s:bd.b,u:eL,q:M[bd.a].p,g:-1}]){
+   st.has(e.s)||st.set(e.s,[]);st.get(e.s).push(e)}}
+ st.forEach((es,s)=>{const gs=new Map();
+  es.forEach(e=>{const k=((Math.round(Math.atan2(e.u[1],e.u[0])/(Math.PI/4))%8)+8)%8;gs.has(k)||gs.set(k,[]);gs.get(k).push(e)});
+  gs.forEach(g=>{if(g.length<2)return;
+   g.forEach(e=>e.c=e.u[0]*(e.q[1]-M[s].p[1])-e.u[1]*(e.q[0]-M[s].p[0]));g.sort((x,y)=>x.c-y.c);
+   const tot=g.reduce((a,e)=>a+e.bd.W,0);let cum=0;
+   g.forEach(e=>{e.bd[e.k]=e.g*(cum+e.bd.W/2-tot/2);cum+=e.bd.W});
+   const len=Math.min(30,tot-g[0].bd.W/2-g[g.length-1].bd.W/2),c=CAP.get(s);
+   if(!c||len>c.len)CAP.set(s,{len,ang:Math.atan2(g[0].u[1],g[0].u[0])*180/Math.PI+90})})})}
+// every partial route revealed at global step g; a partial route takes the colour of its first completion
+function strands(g){const out=[];let base=0;
+ for(const m of model()){const r=Math.max(0,Math.min(g-m.o,m.lim)),mult=[];let n=1;for(let j=m.lim-1;j>=0;j--){mult[j]=n;n*=m.c[j].length}
+  if(r>0){let ps=[{p:[],i:0,k:0}];for(let j=0;j<r;j++)ps=ps.flatMap(s=>m.c[j].map((c,k)=>({p:[...s.p,c],i:s.i+k*mult[j],k})));
+   ps.forEach(s=>out.push({v:m.v,o:m.o,path:s.p,k:s.k,idx:base+s.i,col:COL[base+s.i]||PAL[(base+s.i)%PAL.length],full:r==m.v.l.length}))}
+  base+=n}
+ return out}
+const narrow=()=>matchMedia('(max-width:760px),(max-height:520px)').matches;
+const ins=()=>({l:chrome&&!narrow()&&!app.classList.contains('noA')?372:0,b:chrome&&!app.classList.contains('noD')?dock.offsetHeight+(narrow()?14:30):48,t:narrow()?(rt?96:62):(rt?128:92),r:narrow()?16:110});
+const ez=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,mix=(a,b,e)=>({x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*e,k:a.k*Math.pow(b.k/a.k,e)});
+function frame(ids,mk=1.1){if(!ids.length)return{...cam};const r=stage.getBoundingClientRect(),I=ins(),xs=ids.map(i=>M[i].p[0]),ys=ids.map(i=>M[i].p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),pd=narrow()?18:80,
+ k=Math.max(.05,Math.min(mk,(r.width-I.l-I.r-2*pd)/Math.max(x1-x0,300),(r.height-I.t-I.b-2*pd)/Math.max(y1-y0,300)));
+ return{x:(x0+x1)/2-(I.l-I.r)/2/k,y:(y0+y1)/2-(I.t-I.b)/2/k,k}}
+// ---------- lanes: which routes run along which stretch ----------
+function relane(){SS=AV?AV.S:(DM?drawSS():strands(step));const bm=new Map();
+ for(const s of SS){const p=s.path,L=p.length-1;if(L<1)continue;const nw=AV&&s.adv&&s.k>0&&AV.beta<1;let rem=0;
+  if(nw){for(let j=1;j<L;j++)rem+=SEG(p[j-1],p[j]);rem*=AV.beta}
+  for(let j=L;j>=1;j--){let t0=0,t1=1;const a=p[j-1],b=p[j];
+   if(AV&&s.adv&&j==L)t1=AV.G[a+'>'+b]??1;
+   else if(nw){const d=SEG(a,b)||1;t0=1-Math.max(0,Math.min(1,rem/d));rem-=d}
+   if(t1-t0<=0)continue;const rv=a>b,key=rv?b+'|'+a:a+'|'+b;let bd=bm.get(key);bd||bm.set(key,bd={a:rv?b:a,b:rv?a:b,lanes:[]});
+   bd.lanes.push({idx:s.idx,col:s.col,t0:rv?1-t1:t0,t1:rv?1-t0:t1})}}
+ LN=[...bm.values()];LN.forEach(b=>b.lanes.sort((x,y)=>x.idx-y.idx));BD=bm;docks()}
+// ---------- drawing ----------
+const pool=[[],[],[],[]];
+// A label keeps the side it is on unless another position is clearly better
+// (HYST), and slides there over a few frames rather than snapping (LGL).
+// A label keeps its side unless another position is clearly better. 36 is
+// above the cost of a few crossed lines but below the edge penalty, so a
+// label still moves rather than run off screen. When it does move it fades
+// down, crosses, and fades back: sliding would drag it through its own dot.
+const HYST=36,LDUR=260;let lraf=0;
+function draw(){cancelAnimationFrame(lraf);lraf=0;let gliding=false;const NOW=performance.now();
+ const r=stage.getBoundingClientRect(),W=r.width,H=r.height,I=ins(),pl=[],V=vis(),S=new Set(V);
+ // never zoom out past the map: on a wide screen the map fills it, on a tall narrow one it fits inside it
+ const fx=(W-I.l)/WW,fy=(H-I.b)/WH,kf=narrow()?Math.min(fx,fy):Math.max(fx,fy),
+  k=cam.k=Math.min(6,Math.max(cam.k,kf)),u=1/k,tz=1+.45*Math.min(1,Math.max(0,(k/kf-1)/3));
+ cam.x=(W-I.l)/k>=WW?WW/2-I.l/2/k:Math.min(WW-W/2/k,Math.max((W/2-I.l)/k,cam.x));
+ cam.y=(H-I.b)/k>=WH?WH/2+I.b/2/k:Math.min(WH-(H/2-I.b)/k,Math.max(H/2/k,cam.y));
+ w.setAttribute('transform',`translate(${W/2-cam.x*k} ${H/2-cam.y*k}) scale(${k})`);svg.style.setProperty('--u',u);svg.style.setProperty('--tz',tz);svg.classList.toggle('z',k>.5);
+ let ci=0,li=0,hi=0;const put=(e,d,sw,op,t0,t1)=>{const L=t1-t0;e.setAttribute('d',d);e.setAttribute('stroke-width',sw);e.setAttribute('opacity',op);
+  e.setAttribute('stroke-dasharray',L>=1?'none':L+' 2');e.setAttribute('stroke-dashoffset',L>=1?0:-t0);e.style.display=''};
+ for(const bd of LN){const p=pts(bd.a,bd.b),n=bd.lanes.length,wp=LW(n),rr=26*u;
+  const lo=Math.min(...bd.lanes.map(l=>l.t0)),hi2=Math.max(...bd.lanes.map(l=>l.t1)),any=!focus||bd.lanes.some(l=>focus.has(l.idx));
+  put(pool[0][ci]||(pool[0][ci]=el('path',{class:'rl cs',pathLength:1},egc)),dstr(opoly(p,bd.oa*u,bd.ob*u),rr),(n*wp+2.6)*u,any?1:.1,lo,hi2);ci++;
+  bd.lanes.forEach((ln,i)=>{const z=(i-(n-1)/2)*wp,j=li++;
+   // the line and its white core are made as a pair, so the core sits on its own line only
+   if(!pool[1][j]){pool[1][j]=el('path',{class:'rl',pathLength:1},egl);pool[3][j]=el('path',{class:'rl hw',pathLength:1},egl)}
+   const l=pool[1][j],dd=dstr(opoly(p,(z+bd.oa)*u,(z+bd.ob)*u),rr),op=!focus||focus.has(ln.idx)?1:.1;
+   l.setAttribute('stroke',ln.col);put(l,dd,(wp+.3)*u,op,ln.t0,ln.t1);
+   if(HOL.has(ln.idx)&&wp>=3.7)put(pool[3][j],dd,wp*.38*u,op,ln.t0,ln.t1);else pool[3][j].style.display='none'})}
+ if(AV)for(const key in AV.G){const g=AV.G[key];if(g<=0||g>=1)continue;const [a,b]=key.split('>'),rv=a>b,bd=BD.get(rv?b+'|'+a:a+'|'+b),q=at(bd?opoly(cpts(a,b),bd.oa*u,bd.ob*u):cpts(a,b),rv?1-g:g),c=pool[2][hi]||(pool[2][hi]=el('circle',{class:'hd'},egh));hi++;
+  c.setAttribute('cx',q[0]);c.setAttribute('cy',q[1]);c.setAttribute('r',4.6*u);c.setAttribute('stroke-width',2.4*u);c.style.display=''}
+ [ci,li,hi,li].forEach((n,q)=>{for(let i=n;i<pool[q].length;i++)pool[q][i].style.display='none'});
+ for(const i in M){const m=M[i];m.g.style.display=S.has(i)?'':'none';if(!S.has(i))continue;const c=CAP.get(i),L=c?c.len:0;
+  m.rg.setAttribute('x',-(L/2+8));m.rg.setAttribute('width',L+16);m.cg.setAttribute('transform',c?`rotate(${c.ang})`:'')}
+ const rk=i=>focus&&fn.has(i)?0:M[i].g.classList.contains('on')?1:2;
+ const sc=V.sort((a,b)=>rk(a)-rk(b)).map(i=>[i,(M[i].p[0]-cam.x)*k+W/2,(M[i].p[1]-cam.y)*k+H/2]);
+ sc.forEach(([i,x,y])=>{M[i].g.setAttribute('transform',`translate(${M[i].p[0]} ${M[i].p[1]}) scale(${u})`);pl.push([x-10,y-10,20,20])});
+ for(const b2 of LMB){const sx=(b2.x-cam.x)*k+W/2,sy=(b2.y-cam.y)*k+H/2,bw=b2.n*6.6*tz;
+  pl.push([b2.an=='middle'?sx-bw/2:sx,sy-11*tz,bw,14.5*tz])}
+ // the drawn lines, in screen coordinates, so a label can be kept off them
+ const SEGS=[];
+ for(const bd of LN){const q=opoly(pts(bd.a,bd.b),bd.oa*u,bd.ob*u),hw=(bd.lanes.length*LW(bd.lanes.length)+2.6)/2+2;
+  for(let j=1;j<q.length;j++)SEGS.push([(q[j-1][0]-cam.x)*k+W/2,(q[j-1][1]-cam.y)*k+H/2,(q[j][0]-cam.x)*k+W/2,(q[j][1]-cam.y)*k+H/2,hw])}
+ // does a segment, thickened by hw, reach into this label box?
+ const hits=(x1,y1,x2,y2,hw,bx,by,bw,bh)=>{const xm=bx-hw,xM=bx+bw+hw,ym=by-hw,yM=by+bh+hw;let t0=0,t1=1;
+  const dx=x2-x1,dy=y2-y1;
+  for(const [pp,qq] of [[-dx,x1-xm],[dx,xM-x1],[-dy,y1-ym],[dy,yM-y1]]){
+   if(pp===0){if(qq<0)return false}else{const rr2=qq/pp;if(pp<0){if(rr2>t1)return false;if(rr2>t0)t0=rr2}else{if(rr2<t0)return false;if(rr2<t1)t1=rr2}}}
+  return true};
+ sc.forEach(([i,x,y])=>{const t=M[i].t,lit2=rk(i)<2,wd=(C[i][1].length*(lit2?9:7.9)+8)*tz,hh=17*tz,
+   e1=Math.max(13*tz,(RAD.get(i)||0)+9*tz),e2=Math.max(11*tz,(RAD.get(i)||0)*.75+8*tz),
+   o=[[x+e1,y-hh/2],[x-e1-wd,y-hh/2],[x-wd/2,y-e1-hh+5],[x-wd/2,y+e1-2],
+      [x+e2,y-e2-hh+6],[x-e2-wd,y-e2-hh+6],[x+e2,y+e2-4],[x-e2-wd,y+e2-4]];
+  // a position is scored: label clashes are fatal, lines and the screen edge are penalties
+  const score=([a,b])=>{if(pl.some(([c,d,e,h])=>!(a+wd<c||a>c+e||b+hh<d||b>d+h)))return 1e6;
+   let v=0;for(const g of SEGS)if(hits(g[0],g[1],g[2],g[3],g[4],a,b,wd,hh))v+=10;
+   if(a<I.l+6)v+=40+(I.l+6-a);if(a+wd>W-6)v+=40+(a+wd-(W-6));if(b<I.t)v+=40;if(b+hh>H-I.b)v+=40;
+   return v};
+  let f=null,bs=1e6,bi=-1;for(let j=0;j<o.length;j++){const v=score(o[j]);if(v<bs){bs=v;f=o[j];bi=j}if(!v)break}
+  // having found the best, stay where we already are unless it is clearly worse:
+  // without this a label flips sides whenever the scores cross during a zoom
+  const m=M[i],pi=m.oi;
+  if(pi!=null&&pi!==bi&&pi<o.length){const pv=score(o[pi]);if(pv<1e6&&pv<=bs+HYST){bs=pv;f=o[pi];bi=pi}}
+  // an unreached station gives up its name rather than crowd the map
+  if(f&&(bs<1e6)&&(lit2||bs<10)){pl.push([f[0],f[1],wd,hh]);t.style.display='';m.oi=bi;
+   const ax=f[0]-x,ay=f[1]-y+10;
+   if(m.hid||m.lx==null){m.lx=m.fx=m.tx2=ax;m.ly=m.fy=m.ty2=ay;m.t0=NOW-LDUR}
+   else if(Math.abs(ax-(m.tx2??ax))>.6||Math.abs(ay-(m.ty2??ay))>.6){
+    m.fx=m.lx;m.fy=m.ly;m.tx2=ax;m.ty2=ay;m.t0=NOW}
+   const e=Math.min(1,(NOW-m.t0)/LDUR),ee=e<.5?4*e*e*e:1-Math.pow(-2*e+2,3)/2;
+   m.lx=m.fx+(m.tx2-m.fx)*ee;m.ly=m.fy+(m.ty2-m.fy)*ee;
+   if(e<1)gliding=true;
+   m.hid=false;t.setAttribute('x',m.lx);t.setAttribute('y',m.ly);
+   t.setAttribute('opacity',e>=1?1:.12+.88*Math.abs(2*e-1))}
+  else{t.style.display='none';m.hid=true}});
+ // keep drawing while any label is still on its way across
+ if(gliding)lraf=requestAnimationFrame(draw);
+ // the street names are placed last and give way to the churches
+ if(k>.5)for(const sl of SLB){
+  sl.el=sl.el||document.getElementById(sl.pid);sl.len=sl.len||sl.el.getTotalLength();
+  sl.p.setAttribute('startOffset',sl.off+'%');sl.t.style.display='';
+  const bb=sl.t.getBBox(),bw=bb.width,bh=bb.height;let put2=null;
+  for(const o of [sl.off,sl.off-11,sl.off+11,sl.off-21,sl.off+21,sl.off-31,sl.off+31]){
+   if(o<4||o>96)continue;const q=sl.el.getPointAtLength(Math.min(sl.len,sl.len*o/100+bw/2)),
+    a=(q.x-cam.x)*k+W/2-bw*k/2,b2=(q.y-cam.y)*k+H/2-bh*k/2,cw=bw*k,chh=bh*k;
+   if(pl.every(([c,d,e2,h])=>a+cw<c||a>c+e2||b2+chh<d||b2>d+h)){put2=[o,a,b2,cw,chh];break}}
+  if(put2){sl.p.setAttribute('startOffset',put2[0]+'%');pl.push(put2.slice(1))}else sl.t.style.display='none'}}
+function fly(t,ms=900){const s={...cam},t0=performance.now();cancelAnimationFrame(raf);
+ const f=n=>{const u=Math.min(1,(n-t0)/ms);cam=mix(s,t,ez(u));draw();u<1&&(raf=requestAnimationFrame(f))};raf=requestAnimationFrame(f)}
+function applyFocus(){fn=new Set();if(focus)SS.forEach(s=>focus.has(s.idx)&&s.path.forEach(i=>fn.add(i)));for(const i in M)M[i].g.classList.toggle('dim',!!focus&&!fn.has(i))}
+const setFocus=(f,id)=>{focus=f;fid=id||null;applyFocus();draw()};
+// ---------- sound ----------
+// Tune and bass transcribed from the score on Wikipedia's "Oranges and Lemons" page (A major, 3/4), as [MIDI note, beats]
+const A1=[[76,1],[73,1],[76,1],[73,1],[69,1],[71,.5],[73,.5],[74,1],[71,1],[76,1],[73,1],[69,2]],A2=[[76,.5],[76,.5],...A1.slice(1)],
+ B1=[[71,1],[68,1],[71,1],[68,1],[64,1],[66,.5],[68,.5],[69,1],[66,1],[71,1],[68,1],[64,2]],B2=[[71,1],[68,1],[71,1],[64,2],[66,.5],[68,.5],[69,1],[66,1],[71,1],[64,3]],
+ MEL=[A1,A2,B1,B2,A1,A2],GR=[45,52,57,45,52,57,47,52,56,45,52,57,45,52,57,52,57,61,52,56,59,57,61,57],GP=[52,56,59,52,56,59,51,54,59,52,56,59,52,56,59,52,56,59,54,51,47,52,50,47],BASS=[...GR,...GP,...GR],
+ MB=[[1,1,1.5],[2,.4,.9],[3,.12,.5],[4.2,.05,.2]],BS=[[1,1,1.1],[2,.25,.5]],mf=m=>440*Math.pow(2,(m-69)/12);
+let ac,mg;
+const audio=()=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.state=='suspended'&&ac.resume();return ac};
+function tone(f,t,v,ps,out){ps.forEach(([r,a,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*r;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a*v,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.05)})}
+// plays `beats` beats (a whole number of four-bar phrases) of the tune, starting at phrase p
+function music(p,beats){if(!tune)return;try{audio();mg=ac.createGain();mg.connect(ac.destination);const spb=.5/speed,t0=ac.currentTime+.05;
+ for(let q=0;q*12<beats;q++){const ph=(p+q)%6;let b=q*12;for(const [m,d] of MEL[ph]){tone(mf(m+12),t0+b*spb,.15,MB,mg);b+=d}for(let i=0;i<12;i++)tone(mf(BASS[ph*12+i]),t0+(q*12+i)*spb,.08,BS,mg)}}catch(e){}}
+const hush=()=>{try{mg&&mg.gain.setTargetAtTime(0,ac.currentTime,.03)}catch(e){}};
+const BL=[[.5,.5,3.2],[1,1,2.4],[1.19,.55,1.7],[1.5,.3,1.3],[2,.65,1.1],[2.51,.22,.8],[2.66,.18,.7],[3.01,.2,.55],[4.1,.12,.4]];
+function bell(f,long){if(!bells)return;try{audio();const out=ac.createGain();out.gain.value=.42;out.connect(ac.destination);tone(f,ac.currentTime,.3,BL.map(([r,a,d])=>[r,a,d*long]),out)}catch(e){}}
+function arrive(i,n){const g=M[i].g;g.classList.add('on');g.classList.remove('pop');g.getBoundingClientRect();g.classList.add('pop');bell(N[n][3],n=='bow'||n=='paul'?1.9:1)}
+// ---------- the tour: every step lasts a whole number of four-bar phrases ----------
+const Bt=b=>b*500;
+const tween=(ms,T,fn)=>new Promise((res,rej)=>{const t0=performance.now(),d=ms/speed,f=n=>{if(T!==tk)return rej('x');const u=Math.min(1,Math.max(0,(n-t0)/d));fn(u);draw();u<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
+const wait=(ms,T)=>new Promise((res,rej)=>setTimeout(()=>T===tk?res():rej('x'),ms/speed));
+const flyP=(t,ms,T)=>{const s={...cam};cancelAnimationFrame(raf);return tween(ms,T,u=>cam=mix(s,t,ez(u)))};
+async function trav(h,T,beats,back){const cF=frame([h.a,h.b],.95),near=cF.k>=.5;
+ if(back)await flyP(near?cF:frame([h.a],.5),Bt(1.5),T);
+ const c0={...cam},cB=near?cF:frame([h.b],.5);
+ await tween(Bt(beats),T,u=>{AV.G[h.k]=ez(u);relane();cam=u<.5?mix(c0,cF,ez(u*2)):mix(cF,cB,ez(u*2-1))});
+ AV.G[h.k]=1;relane();arrive(h.b,h.n);draw()}
+async function anim(g,T){const ms=model(),S=strands(g),org=new Map(),hm=new Map();let back=false,ph=-1;
+ ms.forEach(m=>{const i=g-1-m.o;if(i<0||i>=m.lim)return;if(ph<0)ph=i;
+  if(i==0)m.c[0].forEach(c=>org.has(c)||org.set(c,m.v.l[0]));
+  else{for(const a of m.c[i-1])for(const b of m.c[i]){const k=a+'>'+b;hm.has(k)||hm.set(k,{a,b,k,n:m.v.l[i]})}if(i>=2&&m.c[i].length>1)back=true}});
+ S.forEach(s=>s.adv=s.path.length>1&&s.path.length-1==g-1-s.o);
+ const hs=[...hm.values()],nh=hs.length,multi=follow&&nh>1,G={};hs.forEach(h=>G[h.k]=0);AV={S,G,beta:back?0:1};relane();
+ const tot=(org.size?2+org.size:0)+(multi?6*nh+6:nh?9+(back?3:0):0),pad=(12-tot%12)%12;if(tot)music(Math.max(0,ph),tot+pad);
+ if(org.size){await flyP(frame([...org.keys()],.8),Bt(2),T);for(const [i,n] of org){arrive(i,n);await wait(Bt(1),T)}}
+ if(multi){for(const h of hs){setFocus(new Set(S.filter(s=>s.adv&&s.path.at(-2)+'>'+s.path.at(-1)==h.k).map(s=>s.idx)));await trav(h,T,4.5,true)}
+  setFocus(null);const c0={...cam},cF=frame([...new Set([...lit(),...hs.map(h=>h.b)])]);await tween(Bt(6),T,u=>{cam=mix(c0,cF,ez(Math.min(1,u*1.5)));if(back){AV.beta=ez(u);relane()}})}
+ else if(nh==1)await trav(hs[0],T,9);
+ else if(nh){const c0={...cam},cF=frame([...new Set([...lit(),...hs.map(h=>h.b)])]);
+  await tween(Bt(9),T,u=>{cam=mix(c0,cF,ez(Math.min(1,u*2.2)));hs.forEach((h,i)=>G[h.k]=ez(Math.max(0,Math.min(1,u*1.4-.4*i/nh))));relane()});
+  hs.forEach(h=>G[h.k]=1);relane();for(const [b,n] of new Map(hs.map(h=>[h.b,h.n])))arrive(b,n);
+  if(back)await tween(Bt(3),T,u=>{AV.beta=ez(u);relane()})}
+ await wait(Bt(pad)+1,T)}
+function show(){AV=null;relane();const R=new Set();SS.forEach(s=>s.path.forEach(i=>R.add(i)));
+ for(const i in M){M[i].g.classList.toggle('on',R.has(i));M[i].g.classList.remove('pop')}applyFocus();caption();strip();ui();draw()}
+const cancel=()=>{tk++;busy=false;curN=0;hush()};
+function dshow(){const V=new Set(vis());if(DR.some(i=>!V.has(i)))DR=DR.filter(i=>V.has(i));
+ const R=new Set(DR);
+ for(const i in M){M[i].g.classList.toggle('on',R.has(i));M[i].g.classList.remove('pop')}
+ capEl.classList.remove('multi');
+ capEl.innerHTML=DR.length
+  ? '<b>Your route</b> '+DR.map((i,n)=>`<span class="dstep">${n+1}. ${C[i][1]}</span>`).join(' ')
+  : '<b>Draw mode.</b> Click the churches in the order you want the line drawn. Click one already on the line to trim back to it.';
+ capEl.scrollTop=capEl.scrollHeight;      // keep the newest pick in view
+ ui();relane();draw()}
+function dmode(on){if(on===DM)return;cancel();playing=false;rt=null;focus=null;fid=null;
+ DM=on;DR=[];AV=null;app.classList.toggle('draw',on);$('#dw').classList.toggle('act',on);
+ foldD(on);
+ if(on)dshow();else show()}
+function dclick(id){const at=DR.indexOf(id);
+ // the last one clicked again is an undo; an earlier one trims the line to end there
+ if(at>=0){DR.length=at==DR.length-1?at:at+1;dshow();return}
+ const prev=DR.at(-1);DR.push(id);dshow();
+ const g=M[id].g;g.classList.remove('pop');g.getBoundingClientRect();g.classList.add('pop');
+ // bell() wants a frequency; a church's pitch is the one of the rhyme name it answers to
+ const n=(O[id]||[])[0];if(n)bell(N[n][3],1);
+ if(!prev)return;
+ const T=++tk,key=prev+'>'+id,S=drawSS();S[0].adv=true;
+ AV={S,G:{[key]:0},beta:1};relane();draw();
+ tween(420,T,u=>{AV.G[key]=ez(u);relane()})
+  .then(()=>{AV=null;relane();draw()}).catch(()=>{});}
+function setStep(n){cancel();playing=false;rt=null;focus=null;fid=null;step=Math.max(0,Math.min(maxStep(),n));show()}
+async function advance(){if(step>=maxStep()||busy)return false;const T=++tk,n=step+1;busy=true;curN=n;focus=null;fid=null;caption();strip();ui();
+ try{await anim(n,T);step=n;busy=false;curN=0;show();return true}catch(e){if(e!=='x')throw e;return false}}
+async function playAll(){playing=true;ui();try{while(playing&&await advance()){if(step>=maxStep()){await flyP(frame(lit()),1300,tk);break}}}catch(e){if(e!=='x')throw e}playing=false;ui()}
+// ---------- complete routes ----------
+function allRoutes(){const by=new Map();strands(maxStep()).filter(s=>s.full).forEach(s=>{let d=0;for(let i=1;i<s.path.length;i++)d+=D(s.path[i-1],s.path[i]);by.has(s.v)||by.set(s.v,[]);by.get(s.v).push({v:s.v,r:s.path,d,idx:s.idx,col:s.col})});
+ const out=[];by.forEach(L=>{L.sort((a,b)=>a.d-b.d).forEach((x,i)=>{x.i=i;x.n=L.length});out.push(...L)});return out}
+function route(d){const n=rt.list.length;rt.i=(rt.i+d+n)%n;setFocus(new Set([rt.list[rt.i].idx]));caption();ui()}
+async function cycle(){playing=true;ui();const T=++tk;try{while(playing&&rt){await wait(1500,T);route(1)}}catch(e){if(e!=='x')throw e}playing=false;ui()}
+// ---------- panels ----------
+function caption(){if(DM)return;const g=curN||step,ms=model();let h='';capEl.classList.remove('multi');
+ if(rt){const {v,r,d,i,n,col}=rt.list[rt.i];h=`<div class="cl"><small>${v.sh}, route ${i+1} of ${n}${i?i==n-1?', longest':'':', shortest'}</small><span class="q" style="--c:${col}">${(d/1000).toFixed(1)} km</span> <span class="tl">(${(d/1609.34).toFixed(1)} miles) as the crow flies</span></div><div class="rs">${r.map(i=>CHIP[i]).join(' → ')}</div>`}
+ else if(!g)h=ms.length?'<div class="hint">Press Play, or step through the rhyme a line at a time.</div>':'<div class="hint">Switch on a version of the rhyme to begin.</div>';
+ else{const mp=new Map();ms.forEach(m=>{const q=m.v.q[g-1-m.o];if(!q)return;const t=`<span class="q" style="--c:#2c2a35">“${q[1]}${/[?!]$/.test(q[1])?'':','}”</span> <span class="tl">${q[2]}</span>`;mp.has(t)||mp.set(t,[]);mp.get(t).push(m.v.sh)});
+  h=[...mp].map(([t,s])=>`<div class="cl">${ms.length>1?`<small>${s.join(' + ')}</small>`:''}${t}</div>`).join('');capEl.classList.toggle('multi',mp.size>1)}
+ capEl.innerHTML=h}
+// the lower panel: one track per version, forking where a line has several candidate churches
+function strip(){const g=curN||step,ms=model(),G=maxStep(),box=$('#rows'),LW=58,W=Math.max(box.clientWidth||320,LW+Math.max(G,1)*(narrow()?64:44)),cw=(W-LW)/Math.max(G,1),RH=44,S=strands(g);let h='';
+ ms.forEach((m,ri)=>{const yc=ri*RH+14,X=j=>LW+(m.o+j+.5)*cw,Y=(j,k)=>yc+(k-(m.c[j].length-1)/2)*9,n=m.v.l.length,bm=new Map();
+  h+=`<text class="rn" x="0" y="${yc+4}">${m.v.sh}</text><line class="tk" x1="${X(0)}" y1="${yc}" x2="${X(n-1)}" y2="${yc}"/>`;
+  S.filter(s=>s.v===m.v).forEach(s=>{for(let j=1;j<s.path.length;j++){const k=j+'|'+s.path[j-1]+'|'+s.path[j];bm.has(k)||bm.set(k,[]);bm.get(k).push(s)}});
+  bm.forEach((ls,k)=>{const [j,a,b]=k.split('|'),x1=X(j-1),y1=Y(j-1,m.c[j-1].indexOf(a)),x2=X(+j),y2=Y(+j,m.c[j].indexOf(b)),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L,c=ls.length,lw=Math.min(3.2,9/c);
+   h+=`<line stroke="#2c2a35" stroke-width="${c*lw+1.4}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+   ls.sort((p,q)=>p.idx-q.idx).forEach((s,i)=>{const o=(i-(c-1)/2)*lw;h+=`<line stroke="${s.col}" stroke-width="${lw}" x1="${x1+nx*o}" y1="${y1+ny*o}" x2="${x2+nx*o}" y2="${y2+ny*o}"/>`})});
+  for(let j=0;j<n;j++){const s=m.o+j+1,on=s<=g&&j<m.lim;m.c[j].forEach((c,k)=>h+=`<circle class="sd${on?' on':''}" cx="${X(j)}" cy="${Y(j,k)}" r="${s==g?4.4:3.5}"><title>${C[c][0]}</title></circle>`);
+   h+=`<text class="sl${on?' on':''}${s==g?' cur':''}" x="${X(j)}" y="${ri*RH+40}">${N[m.v.l[j]][2]}</text><rect class="hit" data-s="${s}" x="${X(j)-cw/2}" y="${ri*RH}" width="${cw}" height="${RH}"/>`}});
+ box.innerHTML=`<svg viewBox="0 0 ${W} ${ms.length*RH}" width="${W}" height="${ms.length*RH}">${h}</svg>`}
+function ui(){if(DM){$('#st').textContent=DR.length?`Your route: ${DR.length} ${DR.length==1?'church':'churches'}`:'Draw mode';return}
+ const mx=maxStep();$('#pl').textContent=playing?'Pause':'Play';$('#rt').classList.toggle('act',!!rt);$('#st').textContent=rt?`Route ${rt.i+1} of ${rt.list.length}`:`Step ${Math.min(curN||step,mx)} of ${mx}`}
+function panel(){const a=act();
+ $('#ns').innerHTML=Object.keys(N).filter(n=>a.has(n)).map(n=>{const [nm,ids]=N[n];return `<div class="nm" style="--s:${SC[ids.length]}"><b>${nm}</b><span class="cs">${ids.map(i=>`<label class="c" title="${C[i][0]}"><input type="checkbox" data-c="${n}|${i}" ${off.has(n+'|'+i)?'':'checked'}>${CHIP[i]}</label>`).join('')}</span></div>`}).join('')}
+const VC={long:['#9db0c3',287.5,320,267.5,'Longer',287,88],plaque:['#b995ad',327.5,320,217.5,'Plaque',322,495],tommy:['#86aaa6',490,320,165,'1744',606,330],well:['#4f6296',325,320,110,'Common',282,262]},vn=$('#vn');
+for(const id in VC){const c=VC[id],v=VS.find(v=>v.id==id),ci=el('circle',{cx:c[1],cy:c[2],r:c[3],fill:c[0],'data-v':id,tabindex:0,role:'checkbox'},vn);el('title',{},ci).textContent=`${v.t} (${v.l.length} churches)`;c.ci=ci}
+for(const id in VC){const c=VC[id];el('text',{x:c[5],y:c[6]},vn).textContent=c[4]}
+const syncV=()=>{for(const id in VC){VC[id].ci.classList.toggle('off',!on.has(id));VC[id].ci.setAttribute('aria-checked',on.has(id))}},
+ changed=()=>{const s=Math.min(step,maxStep());cancel();playing=false;rt=null;focus=null;fid=null;step=s;panel();recolour();show();fly(frame(vis(),2))},
+ tg=id=>{on.has(id)?on.delete(id):on.add(id);syncV();changed()};
+// ---------- controls ----------
+vn.onclick=e=>{const id=e.target.dataset.v;id&&tg(id)};vn.onkeydown=e=>{const id=e.target.dataset.v;if(id&&(e.key==' '||e.key=='Enter')){e.preventDefault();tg(id)}};
+$('#ns').onchange=e=>{const t=e.target;t.checked?off.delete(t.dataset.c):off.add(t.dataset.c);changed()};
+dock.onpointerdown=()=>app.classList.remove('menu');
+$('#rows').onclick=e=>{const b=e.target.closest('.hit');if(b){setStep(+b.dataset.s);fly(frame(lit()))}};
+const next=()=>rt?route(1):busy?setStep(curN):advance(),back=()=>rt?route(-1):setStep(busy?step:step-1),
+ reset=()=>{if(DM){DR=[];AV=null;tk++;dshow();fly(frame(vis(),2));return}setStep(0);fly(frame(vis(),2))},
+ play=()=>{if(playing){playing=false;ui()}else if(rt)cycle();else{step>=maxStep()&&setStep(0);playAll()}},
+ hide=()=>{chrome=!chrome;if(chrome)app.classList.remove('noA','noD');app.classList.toggle('clean',!chrome);
+  const B=$('#bk2');clearTimeout(B.t);if(!chrome){B.classList.add('show');B.t=setTimeout(()=>B.classList.remove('show'),2600)}else B.classList.remove('show');
+  fly(frame(lit().length?lit():vis(),2))};
+$('#mb').onclick=()=>{if(!chrome)return hide();if(app.classList.contains('noA'))return foldA(false);app.classList.toggle('menu')};
+$('#mo').onclick=()=>{app.classList.toggle('more');$('#mo').classList.toggle('act');draw()};
+$('#bk2').onclick=hide;
+const foldA=v=>{app.classList.toggle('noA',v);app.classList.remove('menu');fly(frame(lit().length?lit():vis(),2))},
+ foldD=v=>{app.classList.toggle('noD',v);strip();fly(frame(lit().length?lit():vis(),2))};
+// the detail view: every name of the rhyme, by the versions that use it
+const SIG={long:65,'long,plaque':172,'long,plaque,well':272,'long,plaque,tommy,well':378,'long,plaque,tommy':487,tommy:605};
+function detail(){const V=$('#ovs'),C=[['long','#9db0c3',287.5,320,267.5,'Longer',300,70,''],['plaque','#b995ad',327.5,320,217.5,'Plaque',310,474,'7 5'],
+  ['tommy','#86aaa6',490,320,165,'1744',566,104,''],['well','#4f6296',325,320,110,'Common',292,243,'']];
+ let h='';
+ for(const [id,col,cx,cy,r,lab,lx,ly,da] of C){h+=`<circle class="vc" cx="${cx}" cy="${cy}" r="${r}" fill="${col}"${da?` stroke-dasharray="${da}"`:''}/>`}
+ h+='<path d="M566 128V168" stroke="#6d6552" stroke-width=".8" stroke-dasharray="3 3" fill="none"/>';
+ for(const [id,col,cx,cy,r,lab,lx,ly] of C){const v=VS.find(v=>v.id==id);
+  h+=`<text class="vt" x="${lx}" y="${ly}" text-anchor="middle">${lab}</text><text class="vs" x="${lx}" y="${ly+15}" text-anchor="middle">${v.l.length} churches</text>`}
+ const by={};for(const n in N){const sg=VS.filter(v=>v.l.includes(n)).map(v=>v.id).sort().join(',');(by[sg]=by[sg]||[]).push(n)}
+ for(const sg in by){const a=[SIG[sg]];if(a[0]===undefined)continue;const ns=by[sg],y0=320-(ns.length-1)*14;
+  ns.forEach((n,i)=>{const y=y0+i*28,w=N[n][0].length*6.6+14;
+   h+=`<rect x="${a[0]-w/2}" y="${y-11}" width="${w}" height="22" rx="4" fill="${SC[N[n][1].length]}" fill-opacity=".2" stroke="${SC[N[n][1].length]}" stroke-width="1"/>`+
+      `<text class="ch" x="${a[0]}" y="${y+4}" text-anchor="middle">${N[n][0]}</text>`})}
+ V.innerHTML=h;
+ const rows=Object.keys(N).map(n=>`<tr><td class="n" style="--s:${SC[N[n][1].length]}">${N[n][0]}</td><td>${N[n][1].map(i=>C2[i][0]).join(', ')}</td><td>${VS.filter(v=>v.l.includes(n)).map(v=>v.sh).join(', ')}</td></tr>`).join('');
+ $('#ovt').innerHTML=`<table><tr><th>Name in the rhyme</th><th>Churches it could mean</th><th>Versions</th></tr>${rows}</table>`;
+ $('#ov').classList.add('on')}
+$('#dt').onclick=detail;$('#ovx').onclick=()=>$('#ov').classList.remove('on');
+$('#ov').onclick=e=>{if(e.target.id=='ov')$('#ov').classList.remove('on')};
+$('#fa').onclick=()=>foldA(true);$('#fd').onclick=()=>foldD(true);$('#dk').onclick=()=>foldD(false);
+$('#nx').onclick=next;$('#bk').onclick=back;$('#rs').onclick=reset;$('#pl').onclick=play;$('#hd').onclick=hide;
+$('#rt').onclick=()=>{if(rt){setStep(step);return}setStep(maxStep());const list=allRoutes();if(!list.length)return;rt={list,i:0};route(0);fly(frame(lit()))};
+$('#fo').onchange=e=>follow=e.target.checked;$('#be').onchange=e=>bells=e.target.checked;$('#tu').onchange=e=>{tune=e.target.checked;tune||hush()};$('#oc').onchange=e=>{oct=e.target.checked;relane();draw()};$('#sd').onchange=e=>speed=+e.target.value;
+$('#dw').onclick=()=>dmode(!DM);$('#zi').onclick=()=>fly({...cam,k:cam.k*1.6},400);$('#zo').onclick=()=>fly({...cam,k:cam.k/1.6},400);$('#ft').onclick=()=>fly(frame(vis(),2));
+document.onkeydown=e=>{const tn=e.target.tagName;if(tn=='SELECT'||tn=='INPUT'&&e.key!='h'&&e.key!='H'||tn=='BUTTON'&&(e.key==' '||e.key=='Enter'))return;const f={' ':DM?()=>{}:play,ArrowRight:DM?()=>{}:next,ArrowLeft:DM?()=>{}:back,r:reset,R:reset,h:hide,H:hide,d:()=>dmode(!DM),D:()=>dmode(!DM),Backspace:()=>{if(DM&&DR.length){DR.pop();dshow()}},Escape:()=>{if($('#ov').classList.contains('on'))return $('#ov').classList.remove('on');if(DM)return dmode(false);chrome||hide()}}[e.key];if(f){e.preventDefault();f()}};
+stage.onwheel=e=>{e.preventDefault();cancelAnimationFrame(raf);const r=stage.getBoundingClientRect(),mx=e.clientX-r.left-r.width/2,my=e.clientY-r.top-r.height/2,nk=Math.min(6,Math.max(.05,cam.k*Math.exp(-e.deltaY*.0015)));cam.x+=mx/cam.k-mx/nk;cam.y+=my/cam.k-my/nk;cam.k=nk;draw()};
+let dr,mv,PT=new Map(),pz=0;
+stage.onpointerdown=e=>{app.classList.remove('menu');PT.set(e.pointerId,[e.clientX,e.clientY]);cancelAnimationFrame(raf);
+ if(PT.size>1){dr=null;pz=0;mv=99;return}dr=[e.clientX,e.clientY];mv=0;try{stage.setPointerCapture(e.pointerId)}catch(x){}stage.classList.add('d')};
+stage.onpointermove=e=>{if(PT.has(e.pointerId))PT.set(e.pointerId,[e.clientX,e.clientY]);
+ if(PT.size>1){const [a,b]=[...PT.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=stage.getBoundingClientRect(),
+  mx=(a[0]+b[0])/2-r.left-r.width/2,my=(a[1]+b[1])/2-r.top-r.height/2;
+  if(pz){const nk=Math.min(6,Math.max(.05,cam.k*d/pz));cam.x+=mx/cam.k-mx/nk;cam.y+=my/cam.k-my/nk;cam.k=nk;draw()}pz=d;mv=99;return}
+ if(!dr)return;const dx=e.clientX-dr[0],dy=e.clientY-dr[1];mv+=Math.abs(dx)+Math.abs(dy);cam.x-=dx/cam.k;cam.y-=dy/cam.k;dr=[e.clientX,e.clientY];draw()};
+stage.onpointercancel=e=>{PT.delete(e.pointerId);pz=0;dr=null;stage.classList.remove('d')};
+stage.onpointerup=e=>{PT.delete(e.pointerId);pz=0;if(PT.size)return;dr=null;stage.classList.remove('d');if(mv>5||busy||rt)return;const m=document.elementFromPoint(e.clientX,e.clientY),g=m&&m.closest&&m.closest('.m'),id=g&&g.dataset.id;
+ if(DM){id&&dclick(id);return}
+ id&&g.classList.contains('on')&&fid!=id?setFocus(new Set(SS.filter(s=>s.path.includes(id)).map(s=>s.idx)),id):setFocus(null)};
+new ResizeObserver(()=>{strip();draw()}).observe(stage);panel();syncV();recolour();show();cam=frame(vis(),2);draw();
+</script></body></html>
