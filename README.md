@@ -9,6 +9,8 @@ An animated infographic of the London churches named in the nursery rhyme
 
 **The Google Map Route:** https://www.google.com/maps/d/u/0/edit?mid=1jiWTlHQ2YwXa_ukp7dw6Mvk31hMbGr8
 
+**And Just for fun - a Cycle Route:** https://ridewithgps.com/routes/57948110
+
 ## What it does
 
 - Steps through the rhyme line by line, drawing as-the-crow-flies routes
