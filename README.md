@@ -5,6 +5,10 @@ An animated infographic of the London churches named in the nursery rhyme
 
 **Live page:** https://morerope.github.io/Oranges-and-Lemons/
 
+**Watch the video:** https://youtu.be/KGhDWiQBXTo
+
+**The Google Map Route:** https://www.google.com/maps/d/u/0/edit?mid=1jiWTlHQ2YwXa_ukp7dw6Mvk31hMbGr8
+
 ## What it does
 
 - Steps through the rhyme line by line, drawing as-the-crow-flies routes
